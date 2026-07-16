@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── VARIABLES ── */
+    :root {
+      --sage: #7B8F73;
+      --sage-dark: #5A7253;
+      --branco: #FFFFFF;
+      --grafite: #3A3937;
+      --escuro: #1A1815;
+      --header-h: 80px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; color: var(--grafite); background: var(--branco); }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER (padrão do site) ── */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 900; height: var(--header-h); background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    .header-logo { height: 64px; width: auto; }
+    .header-nav { display: flex; align-items: center; gap: 28px; }
+    .header-nav a { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.84rem; color: var(--grafite); letter-spacing: 0.01em; transition: color 0.2s; position: relative; padding-bottom: 3px; }
+    .header-nav a:hover { color: var(--sage-dark); }
+    .header-nav a.active { color: var(--sage-dark); }
+    .btn-header-wa { display: flex; align-items: center; gap: 8px; background: var(--sage); color: var(--branco); padding: 10px 20px; border-radius: 50px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.80rem; letter-spacing: 0.03em; text-transform: uppercase; transition: background 0.25s; flex-shrink: 0; }
+    .btn-header-wa:hover { background: var(--sage-dark); }
+    .btn-header-wa svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; border-radius: 2px; background: var(--grafite); transition: transform 0.3s, opacity 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav { display: none; position: fixed; inset: 0; z-index: 800; background: var(--escuro); flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--branco); letter-spacing: 0.04em; transition: color 0.2s; }
+    .mobile-nav a:hover { color: var(--champagne); }
+    .mobile-nav .mob-wa { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; background: var(--sage); color: var(--branco); padding: 14px 36px; border-radius: 50px; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 16px; }
+    .mobile-nav .mob-wa:hover { color: var(--branco); background: var(--sage-dark); }
+
+    @media (max-width: 900px) {
+      .header-nav, .btn-header-wa { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── VITRINE (fullscreen: header + iframe) ── */
+    #vitrine-embed { padding-top: var(--header-h); }
+    #vitrine-embed iframe { width: 100%; border: none; display: block; }
+  </style>
+</head>
+<body>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html#sobre" class="mob-link">Sobre</a>
+  <a href="index.html#marcas" class="mob-link">Marcas</a>
+  <a href="index.html#diferenciais" class="mob-link">Diferenciais</a>
+  <a href="index.html#depoimentos" class="mob-link">Depoimentos</a>
+  <a href="index.html#contato" class="mob-link">Contato</a>
+  <a href="vitrine.html" class="mob-link">Vitrine</a>
+  <a href="https://wa.me/5563984910416" target="_blank" rel="noopener" class="mob-wa">WhatsApp</a>
+</nav>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="index.html"><img src="logo.png" alt="L'Essence Perfumaria" class="header-logo"></a>
+    <nav class="header-nav">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#marcas">Marcas</a>
+      <a href="index.html#diferenciais">Diferenciais</a>
+      <a href="index.html#depoimentos">Depoimentos</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="vitrine.html" class="active">Vitrine</a>
+    </nav>
+    <a href="https://wa.me/5563984910416" target="_blank" rel="noopener" class="btn-header-wa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Fale conosco
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- VITRINE (único conteúdo do corpo) -->
+<section id="vitrine-embed">
+  <iframe id="vitrine-iframe" src="https://perfumariato.egestor.com.br/vitrine/" title="Vitrine L'Essence Perfumaria"></iframe>
+</section>
+
+<script>
+  var ham = document.getElementById('hamburger');
+  var mob = document.getElementById('mobileNav');
+  ham.addEventListener('click', function() {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  document.querySelectorAll('.mob-link').forEach(function(l) {
+    l.addEventListener('click', function() {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+    });
+  });
+
+  // Altura do iframe = altura da janela - altura do header (badge removido nesta página)
+  var header = document.getElementById('header');
+  var iframe = document.getElementById('vitrine-iframe');
+  function sizeVitrine() {
+    var headerHeight = header.offsetHeight;
+    iframe.style.height = (window.innerHeight - headerHeight) + 'px';
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sizeVitrine, 150);
+  });
+  window.addEventListener('orientationchange', function() { setTimeout(sizeVitrine, 300); });
+  sizeVitrine();
+</script>
+</body>
+</html>
